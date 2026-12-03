@@ -1,0 +1,2 @@
+# Industry pages — phase one
+Corporate marketing website only. Industry overview and two landing pages: automotive/fleet and contractors/home services. Uses existing published project visibility for Ray's case study; contractor scenario is illustrative. Existing contact and assessment forms, homepage admin settings, product and client isolation retained. No new dependencies or integrations. Review build and mobile navigation on deploy preview before explicit production approval. Four additional industry pages deferred. No local build run in connector session.

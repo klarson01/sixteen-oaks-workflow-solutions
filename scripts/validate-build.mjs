@@ -3,8 +3,8 @@ import { readFile, readdir, stat } from "node:fs/promises";
 import { join, extname, resolve } from "node:path";
 
 const output = resolve("dist");
-const routes = ["/", "/business-assessment/", "/services/", "/work/", "/approach/", "/products/", "/products/ironwood/", "/products/real-estate-intelligence/", "/products/aethralion/", "/real-estate-intelligence/", "/business-acquisition-intelligence/"];
-const detailRoutes = ["/services/websites/","/services/practical-ai/","/services/custom-workflows/","/services/crm-lead-management/","/services/digital-marketing/","/services/business-intelligence/","/services/technology-consulting/","/services/hosting-support/"];
+const routes = ["/", "/industries/", "/business-assessment/", "/services/", "/work/", "/approach/", "/products/", "/products/ironwood/", "/products/real-estate-intelligence/", "/products/aethralion/", "/real-estate-intelligence/", "/business-acquisition-intelligence/"];
+const detailRoutes = ["/industries/automotive-fleet/","/industries/contractors-home-services/","/services/websites/","/services/practical-ai/","/services/custom-workflows/","/services/crm-lead-management/","/services/digital-marketing/","/services/business-intelligence/","/services/technology-consulting/","/services/hosting-support/"];
 const documents = new Map();
 const decode = (value) =>
   value.replaceAll("&amp;", "&").replaceAll("&quot;", '"');

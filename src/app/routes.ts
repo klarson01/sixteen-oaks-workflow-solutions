@@ -20,6 +20,9 @@ export const routes = {
   "/services/business-intelligence/": { label: "Dashboards & Business Intelligence", title: "Dashboards & Business Intelligence | Sixteen Oaks Workflow Solutions", description: "Bring operational metrics, reporting and financial decision-support tools into a clear view." },
   "/services/technology-consulting/": { label: "Technology & Workflow Consulting", title: "Technology & Workflow Consulting | Sixteen Oaks Workflow Solutions", description: "Assess existing processes, identify useful improvements and plan integrations and training." },
   "/services/hosting-support/": { label: "Website Hosting & Ongoing Support", title: "Website Hosting & Ongoing Support | Sixteen Oaks Workflow Solutions", description: "Choose a build-and-handoff option or discuss managed hosting, content updates and maintenance under an agreed scope." },
+  "/industries/": { label: "Industries", title: "Industries We Serve | Sixteen Oaks Workflow Solutions", description: "Practical websites, software and automation for local businesses across Southern Wisconsin and Northern Illinois." },
+  "/industries/automotive-fleet/": { label: "Automotive & Fleet Services", title: "Automotive & Fleet Services | Sixteen Oaks Workflow Solutions", description: "Websites, service intake, customer communication and connected workflows for repair shops, mobile mechanics and fleet service businesses in Southern Wisconsin and Northern Illinois." },
+  "/industries/contractors-home-services/": { label: "Contractors & Home Services", title: "Contractors & Home Services | Sixteen Oaks Workflow Solutions", description: "Lead capture, professional websites, job workflows and practical automation for contractors, landscapers, remodelers and home service businesses across Southern Wisconsin and Northern Illinois." },
   "/products/": {
     label: "Products",
     title: "Products and Platforms | Sixteen Oaks Workflow Solutions",
