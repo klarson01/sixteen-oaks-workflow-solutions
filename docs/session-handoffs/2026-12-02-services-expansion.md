@@ -1,0 +1,2 @@
+# Services expansion
+Corporate website only. Eight service detail routes, overview cards, homepage catalog, navigation and search metadata. Existing homepage admin content, contact forms and product boundaries preserved. Marketing availability qualified; no new integrations. Industry pages and regional pages deferred. Run npm run build on Node 24 and review preview before production. No local build executed in this connector session.

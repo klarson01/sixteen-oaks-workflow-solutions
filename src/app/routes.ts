@@ -12,6 +12,14 @@ export const routes = {
     description:
       "Custom websites, practical AI and automation, and business workflows for small businesses in southern Wisconsin and Northern Illinois.",
   },
+  "/services/websites/": { label: "Website Design & Development", title: "Website Design & Development | Sixteen Oaks Workflow Solutions", description: "Custom websites, redesigns, mobile-friendly layouts, inquiry forms, seasonal promotions and search foundations." },
+  "/services/practical-ai/": { label: "AI & Business Automation", title: "AI & Business Automation | Sixteen Oaks Workflow Solutions", description: "Connect everyday tasks, automate routine follow-ups and use AI-assisted drafting and document review with human oversight." },
+  "/services/custom-workflows/": { label: "Custom Business Applications", title: "Custom Business Applications | Sixteen Oaks Workflow Solutions", description: "Build focused web applications, customer portals and connected job or approval workflows." },
+  "/services/crm-lead-management/": { label: "CRM & Lead Management", title: "CRM & Lead Management | Sixteen Oaks Workflow Solutions", description: "Organize leads, assign ownership, track follow-ups and manage sales pipelines." },
+  "/services/digital-marketing/": { label: "Digital Marketing & Customer Growth", title: "Digital Marketing & Customer Growth | Sixteen Oaks Workflow Solutions", description: "Plan email campaigns, improve website content and search visibility, and explore practical marketing automation. Managed campaign capabilities are subject to availability." },
+  "/services/business-intelligence/": { label: "Dashboards & Business Intelligence", title: "Dashboards & Business Intelligence | Sixteen Oaks Workflow Solutions", description: "Bring operational metrics, reporting and financial decision-support tools into a clear view." },
+  "/services/technology-consulting/": { label: "Technology & Workflow Consulting", title: "Technology & Workflow Consulting | Sixteen Oaks Workflow Solutions", description: "Assess existing processes, identify useful improvements and plan integrations and training." },
+  "/services/hosting-support/": { label: "Website Hosting & Ongoing Support", title: "Website Hosting & Ongoing Support | Sixteen Oaks Workflow Solutions", description: "Choose a build-and-handoff option or discuss managed hosting, content updates and maintenance under an agreed scope." },
   "/products/": {
     label: "Products",
     title: "Products and Platforms | Sixteen Oaks Workflow Solutions",

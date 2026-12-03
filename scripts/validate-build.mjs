@@ -4,6 +4,7 @@ import { join, extname, resolve } from "node:path";
 
 const output = resolve("dist");
 const routes = ["/", "/business-assessment/", "/services/", "/work/", "/approach/", "/products/", "/products/ironwood/", "/products/real-estate-intelligence/", "/products/aethralion/", "/real-estate-intelligence/", "/business-acquisition-intelligence/"];
+const detailRoutes = ["/services/websites/","/services/practical-ai/","/services/custom-workflows/","/services/crm-lead-management/","/services/digital-marketing/","/services/business-intelligence/","/services/technology-consulting/","/services/hosting-support/"];
 const documents = new Map();
 const decode = (value) =>
   value.replaceAll("&amp;", "&").replaceAll("&quot;", '"');
@@ -65,7 +66,7 @@ function jpegDimensions(image) {
 }
 
 const titles = new Set();
-for (const route of [...routes, "/work/rays-mobile-repair/", "/404.html"]) {
+for (const route of [...routes, ...detailRoutes, "/work/rays-mobile-repair/", "/404.html"]) {
   const file = fileFor(route);
   const html = await loadDocument(file);
   assert.equal(
@@ -150,7 +151,7 @@ for (const route of [...routes, "/work/rays-mobile-repair/", "/404.html"]) {
       );
     }
   }
-  if (routes.includes(route)) {
+  if (routes.includes(route) || detailRoutes.includes(route)) {
     const nav =
       html.match(/<nav class="desktop-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
     assert.equal(

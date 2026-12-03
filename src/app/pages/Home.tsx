@@ -1,3 +1,4 @@
+import { serviceCatalog } from "../../content/services";
 import { useSite } from "../../content/context";
 import { homepageFor } from "../../content/homepage";
 import FeaturedProject from "../components/FeaturedProject";
@@ -68,6 +69,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <section className="light-section section" aria-labelledby="all-services-title"><div className="container"><p className="eyebrow">Your small business technology partner</p><h2 id="all-services-title">Big business technology. <em>Small business practicality.</em></h2><p>From websites to automation and custom software, find the practical help your business needs.</p><div className="service-faq-grid">{serviceCatalog.map(service => <article className="service-faq-item" key={service.slug}><h3><a href={`/services/${service.slug}/`}>{service.name}</a></h3><p>{service.subtitle}</p><a className="text-link" href={`/services/${service.slug}/`}>Learn more →</a></article>)}</div><a className="button" href="/services/">Explore all services <Arrow /></a></div></section>
       <section className="community-split" aria-labelledby="community-title">
         <figure className="community-photo">
           <img src={home.communityImage.src} srcSet={imageSrcSet(home.communityImage.src, home.communityImage.width)} sizes="(max-width: 820px) 100vw, 50vw" width={home.communityImage.width} height={home.communityImage.height} alt={home.communityImage.alt} loading="lazy" decoding="async" />
