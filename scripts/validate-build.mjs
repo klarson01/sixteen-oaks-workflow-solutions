@@ -80,7 +80,7 @@ for (const route of [...routes, ...detailRoutes, "/work/rays-mobile-repair/", "/
     route + ": complete content without JavaScript",
   );
   assert.ok(!html.includes("<!--app-html-->"), route + ": rendered content");
-  const title = html.match(/<title>(.*?)<\/title>/)?.[1];
+  const title = decode(html.match(/<title>(.*?)<\/title>/)?.[1] ?? "");
   assert.ok(title && !titles.has(title), route + ": unique page title");
   titles.add(title);
   assert.match(

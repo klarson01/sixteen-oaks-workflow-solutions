@@ -30,7 +30,7 @@ assert.equal(organization.founder.name, "Kevin Larson");
 assert.deepEqual(organization.areaServed.map(area => area.name), ["Wisconsin", "Northern Illinois"]);
 assert.equal(organization.contactPoint.email, content.settings.publicEmail);
 assert.ok(schema["@graph"].some(node => node["@type"] === "OfferCatalog"));
-assert.equal(schema["@graph"].filter(node => node["@type"] === "Service").length, 3);
+assert.equal(schema["@graph"].filter(node => node["@type"] === "Service").length, 8);
 const projectEntity = schema["@graph"].find(node => node["@type"] === "CreativeWork");
 assert.equal(projectEntity.name, content.projects[0].title);
 assert.equal(projectEntity.creator["@id"], SITE_ORIGIN + "/#organization");
@@ -55,6 +55,14 @@ assert.ok(searchPaths(content).includes("/business-acquisition-intelligence/"));
 assert.ok(intelligence.html.includes('href="/business-acquisition-intelligence/"'));
 assert.ok(!intelligence.html.includes("Six analyzers"));
 
+for (const slug of ["websites", "practical-ai", "custom-workflows", "crm-lead-management", "digital-marketing", "business-intelligence", "technology-consulting", "hosting-support"]) {
+  const path = "/services/" + slug + "/";
+  const detail = render(path, content);
+  assert.equal(detail.notFound, false);
+  assert.equal(detail.canonicalUrl, SITE_ORIGIN + path);
+  assert.ok(searchPaths(content).includes(path));
+  assert.ok(detail.html.includes('href="/business-assessment/"'));
+}
 const servicesPage = render("/services/", content);
 const servicesHtml = renderDocument(template, servicesPage);
 const servicesSchemaText = servicesHtml.match(/<script type="application\/ld\+json" data-site-schema="">([\s\S]*?)<\/script>/)[1];
