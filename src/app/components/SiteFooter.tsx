@@ -11,6 +11,7 @@ export default function SiteFooter() {
         <nav className="footer-navigation" aria-label="Footer navigation">
           <a href="/">Home</a>
           <a href="/services/">Services</a>
+          <a href="/industries/">Industries</a>
           <a href="/products/">Products</a>
           <a href="/work/">Our work</a>
           <a href="/approach/">About</a>

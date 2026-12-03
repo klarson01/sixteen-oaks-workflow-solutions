@@ -63,6 +63,13 @@ for (const slug of ["websites", "practical-ai", "custom-workflows", "crm-lead-ma
   assert.ok(searchPaths(content).includes(path));
   assert.ok(detail.html.includes('href="/business-assessment/"'));
 }
+for (const industryPath of ["/industries/", "/industries/automotive-fleet/", "/industries/contractors-home-services/", "/industries/retail-local-businesses/","/industries/professional-services/","/industries/manufacturing-distribution/","/industries/real-estate-property-management/"]) {
+  const industry = render(industryPath, content);
+  assert.equal(industry.notFound, false);
+  assert.equal(industry.canonicalUrl, SITE_ORIGIN + industryPath);
+  assert.ok(searchPaths(content).includes(industryPath));
+  assert.ok(industry.html.includes('href="/business-assessment/"'));
+}
 const servicesPage = render("/services/", content);
 const servicesHtml = renderDocument(template, servicesPage);
 const servicesSchemaText = servicesHtml.match(/<script type="application\/ld\+json" data-site-schema="">([\s\S]*?)<\/script>/)[1];

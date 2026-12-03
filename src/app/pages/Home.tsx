@@ -1,3 +1,4 @@
+import { IndustryCards } from "./Industries";
 import { serviceCatalog } from "../../content/services";
 import { useSite } from "../../content/context";
 import { homepageFor } from "../../content/homepage";
@@ -82,6 +83,7 @@ export default function Home() {
           <a className="button" href="/services/">{home.communityButton} <Arrow /></a>
         </div>
       </section>
+      <section className="light-section section" aria-labelledby="industries-title"><div className="container"><p className="eyebrow">Industries we serve</p><h2 id="industries-title">Built for the way <em>you do business.</em></h2><IndustryCards /><a className="button" href="/industries/">Explore industries <Arrow /></a></div></section>
       <FeaturedProject />
       <section className="landscape-cta" aria-labelledby="closing-title">
         <img className="landscape-background" src={home.closingImage.src} srcSet={imageSrcSet(home.closingImage.src, home.closingImage.width)} sizes="100vw" width={home.closingImage.width} height={home.closingImage.height} alt="" loading="lazy" decoding="async" />

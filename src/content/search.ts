@@ -1,4 +1,5 @@
 import { routePaths, routes, type PagePath, type RoutePath } from "../app/routes";
+import { industries } from "./industries";
 import { serviceCatalog } from "./services";
 import { serviceFaqs } from "./faq";
 import { publishedProjects, projectUrl, type SiteContent } from "./model";
@@ -158,9 +159,14 @@ export function searchMetadata(
       spatialCoverage: { "@type": "Place", name: project.location },
     });
   }
+  if (path === "/industries/") graph.push({
+    "@type": "ItemList", "@id": canonicalUrl + "#industry-list", name: "Industries we serve",
+    itemListElement: industries.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, url: SITE_ORIGIN + "/industries/" + item.slug + "/" }))
+  });
   if (path !== "/") {
     const crumbs = [{ name: "Home", item: SITE_ORIGIN + "/" }];
     if (path.startsWith("/services/") && path !== "/services/") crumbs.push({ name: "Services", item: SITE_ORIGIN + "/services/" });
+    if (path.startsWith("/industries/") && path !== "/industries/") crumbs.push({ name: "Industries", item: SITE_ORIGIN + "/industries/" });
     if (project) crumbs.push({ name: "Our work", item: SITE_ORIGIN + "/work/" });
     crumbs.push({ name: project?.title ?? routes[path as RoutePath].label, item: canonicalUrl });
     graph.push({

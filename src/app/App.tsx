@@ -4,6 +4,8 @@ import MobileMenu from "./components/MobileMenu";
 import Home from "./pages/Home";
 import BusinessAssessment from "./pages/BusinessAssessment";
 import ServiceDetail from "./pages/ServiceDetail";
+import Industries from "./pages/Industries";
+import IndustryDetail from "./pages/IndustryDetail";
 import Services from "./pages/Services";
 import Work from "./pages/Work";
 import Approach from "./pages/Approach";
@@ -19,6 +21,9 @@ const pages = {
   "/": Home,
   "/business-assessment/": BusinessAssessment,
   "/services/": Services,
+  "/industries/": Industries,
+  "/industries/automotive-fleet/": () => <IndustryDetail slug="automotive-fleet" />,
+  "/industries/contractors-home-services/": () => <IndustryDetail slug="contractors-home-services" />,
   "/services/websites/": () => <ServiceDetail slug="websites" />,
   "/services/practical-ai/": () => <ServiceDetail slug="practical-ai" />,
   "/services/custom-workflows/": () => <ServiceDetail slug="custom-workflows" />,
@@ -27,6 +32,10 @@ const pages = {
   "/services/business-intelligence/": () => <ServiceDetail slug="business-intelligence" />,
   "/services/technology-consulting/": () => <ServiceDetail slug="technology-consulting" />,
   "/services/hosting-support/": () => <ServiceDetail slug="hosting-support" />,
+  "/industries/retail-local-businesses/": () => <IndustryDetail slug="retail-local-businesses" />,
+  "/industries/professional-services/": () => <IndustryDetail slug="professional-services" />,
+  "/industries/manufacturing-distribution/": () => <IndustryDetail slug="manufacturing-distribution" />,
+  "/industries/real-estate-property-management/": () => <IndustryDetail slug="real-estate-property-management" />,
   "/work/": Work,
   "/approach/": Approach,
   "/products/": Products,
