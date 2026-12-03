@@ -4,7 +4,7 @@ import { join, extname, resolve } from "node:path";
 
 const output = resolve("dist");
 const routes = ["/", "/industries/", "/business-assessment/", "/services/", "/work/", "/approach/", "/products/", "/products/ironwood/", "/products/real-estate-intelligence/", "/products/aethralion/", "/real-estate-intelligence/", "/business-acquisition-intelligence/"];
-const detailRoutes = ["/industries/automotive-fleet/","/industries/contractors-home-services/","/services/websites/","/services/practical-ai/","/services/custom-workflows/","/services/crm-lead-management/","/services/digital-marketing/","/services/business-intelligence/","/services/technology-consulting/","/services/hosting-support/"];
+const detailRoutes = ["/industries/retail-local-businesses/","/industries/professional-services/","/industries/manufacturing-distribution/","/industries/real-estate-property-management/","/industries/automotive-fleet/","/industries/contractors-home-services/","/services/websites/","/services/practical-ai/","/services/custom-workflows/","/services/crm-lead-management/","/services/digital-marketing/","/services/business-intelligence/","/services/technology-consulting/","/services/hosting-support/"];
 const documents = new Map();
 const decode = (value) =>
   value.replaceAll("&amp;", "&").replaceAll("&quot;", '"');
