@@ -1,4 +1,5 @@
 import { routePaths, routes, type PagePath, type RoutePath } from "../app/routes";
+import { serviceCatalog } from "./services";
 import { serviceFaqs } from "./faq";
 import { publishedProjects, projectUrl, type SiteContent } from "./model";
 
@@ -9,29 +10,7 @@ const SERVICE_AREAS = [
   { "@type": "AdministrativeArea", name: "Northern Illinois" },
 ] as const;
 
-const services = [
-  {
-    slug: "custom-websites",
-    anchor: "websites",
-    name: "Custom business websites",
-    description:
-      "Business discovery, content planning, custom design, clear service pages, contact paths, search foundations, and ongoing care options.",
-  },
-  {
-    slug: "practical-ai-automation",
-    anchor: "practical-ai",
-    name: "Practical AI and automation",
-    description:
-      "Workflow discovery, reusable AI guidance, drafting and follow-up workflows, clear review steps, and hands-on team training.",
-  },
-  {
-    slug: "connected-workflows-applications",
-    anchor: "custom-workflows",
-    name: "Connected workflows and custom applications",
-    description:
-      "Process mapping, practical integrations, job and approval workflows, custom dashboards, and mobile-friendly small-business tools.",
-  },
-] as const;
+const services = serviceCatalog;
 
 export function searchPaths(content: SiteContent) {
   return [...routePaths, ...publishedProjects(content).map(projectUrl)];
@@ -57,7 +36,7 @@ export function searchMetadata(
     "@id": SITE_ORIGIN + "/services/#" + service.slug,
     name: service.name,
     description: service.description,
-    url: SITE_ORIGIN + "/services/#" + service.anchor,
+    url: SITE_ORIGIN + "/services/" + service.slug + "/",
     provider: { "@id": organizationId },
     areaServed: SERVICE_AREAS,
     audience: { "@type": "BusinessAudience", audienceType: "Small businesses" },
@@ -181,6 +160,7 @@ export function searchMetadata(
   }
   if (path !== "/") {
     const crumbs = [{ name: "Home", item: SITE_ORIGIN + "/" }];
+    if (path.startsWith("/services/") && path !== "/services/") crumbs.push({ name: "Services", item: SITE_ORIGIN + "/services/" });
     if (project) crumbs.push({ name: "Our work", item: SITE_ORIGIN + "/work/" });
     crumbs.push({ name: project?.title ?? routes[path as RoutePath].label, item: canonicalUrl });
     graph.push({

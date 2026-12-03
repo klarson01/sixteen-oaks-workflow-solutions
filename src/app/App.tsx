@@ -3,6 +3,7 @@ import SiteFooter from "./components/SiteFooter";
 import MobileMenu from "./components/MobileMenu";
 import Home from "./pages/Home";
 import BusinessAssessment from "./pages/BusinessAssessment";
+import ServiceDetail from "./pages/ServiceDetail";
 import Services from "./pages/Services";
 import Work from "./pages/Work";
 import Approach from "./pages/Approach";
@@ -18,6 +19,14 @@ const pages = {
   "/": Home,
   "/business-assessment/": BusinessAssessment,
   "/services/": Services,
+  "/services/websites/": () => <ServiceDetail slug="websites" />,
+  "/services/practical-ai/": () => <ServiceDetail slug="practical-ai" />,
+  "/services/custom-workflows/": () => <ServiceDetail slug="custom-workflows" />,
+  "/services/crm-lead-management/": () => <ServiceDetail slug="crm-lead-management" />,
+  "/services/digital-marketing/": () => <ServiceDetail slug="digital-marketing" />,
+  "/services/business-intelligence/": () => <ServiceDetail slug="business-intelligence" />,
+  "/services/technology-consulting/": () => <ServiceDetail slug="technology-consulting" />,
+  "/services/hosting-support/": () => <ServiceDetail slug="hosting-support" />,
   "/work/": Work,
   "/approach/": Approach,
   "/products/": Products,
