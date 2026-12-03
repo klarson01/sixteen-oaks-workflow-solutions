@@ -63,6 +63,11 @@ export const routes = {
     description:
       "Explore websites, automation projects, and custom applications built by Sixteen Oaks Workflow Solutions.",
   },
+  "/work/showcase/ironwood/": { label: "Ironwood CRM", title: "Ironwood CRM | Product Case Study | Sixteen Oaks", description: "A configurable lead-management workspace designed around how small businesses receive, assign and follow up on inquiries." },
+  "/work/showcase/real-estate-intelligence/": { label: "Real Estate Intelligence", title: "Real Estate Intelligence | Product Case Study | Sixteen Oaks", description: "A private workspace that brings property analyzers, document review and branded reporting together for real estate professionals." },
+  "/work/showcase/business-acquisition-intelligence/": { label: "Business Acquisition Intelligence", title: "Business Acquisition Intelligence | Product Case Study | Sixteen Oaks", description: "A structured decision-support tool for evaluating a potential business acquisition before committing to deeper due diligence." },
+  "/work/showcase/canopy-forge/": { label: "Canopy Forge", title: "Canopy Forge | Product Case Study | Sixteen Oaks", description: "A developing cross-industry platform for planning content, improving search visibility and coordinating practical marketing workflows." },
+  "/work/showcase/aethralion/": { label: "Aethralion", title: "Aethralion | Product Case Study | Sixteen Oaks", description: "An integrated platform being developed to organize real estate operations, transaction coordination and team workflows." },
   "/approach/": {
     label: "About",
     title: "Our Approach | Sixteen Oaks Workflow Solutions",

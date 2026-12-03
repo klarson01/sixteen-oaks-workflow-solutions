@@ -13,6 +13,7 @@ import BusinessAcquisition from "./pages/BusinessAcquisition";
 import RealEstate from "./pages/RealEstate";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
+import ShowcaseDetail from "./pages/ShowcaseDetail";
 import ProjectPage from "./pages/ProjectPage";
 import type { Project } from "../content/model";
 import type { RoutePath, PagePath } from "./routes";
@@ -37,6 +38,11 @@ const pages = {
   "/industries/manufacturing-distribution/": () => <IndustryDetail slug="manufacturing-distribution" />,
   "/industries/real-estate-property-management/": () => <IndustryDetail slug="real-estate-property-management" />,
   "/work/": Work,
+  "/work/showcase/ironwood/": () => <ShowcaseDetail slug="ironwood" />,
+  "/work/showcase/real-estate-intelligence/": () => <ShowcaseDetail slug="real-estate-intelligence" />,
+  "/work/showcase/business-acquisition-intelligence/": () => <ShowcaseDetail slug="business-acquisition-intelligence" />,
+  "/work/showcase/canopy-forge/": () => <ShowcaseDetail slug="canopy-forge" />,
+  "/work/showcase/aethralion/": () => <ShowcaseDetail slug="aethralion" />,
   "/approach/": Approach,
   "/products/": Products,
   "/real-estate-intelligence/": RealEstate,
