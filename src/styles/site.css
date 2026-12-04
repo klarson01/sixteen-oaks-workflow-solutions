@@ -2694,17 +2694,17 @@ body:has(.intelligence-page){--ink:#070806;--ink-light:#10130f;--paper:#f0e9dc;-
 /* Preview: understated hunter-green atmosphere inspired by the printed business card.
    Keep the existing Midnight Brass tokens, product pages and seasonal imagery intact. */
 :root {
-  --brand-hunter: #101b13;
-  --brand-forest: #203526;
+  --brand-hunter: #151c0e;
+  --brand-forest: #29351a;
 }
 .mainstreet-home .hero {
   background-color: var(--ink);
   background-image:
-    radial-gradient(ellipse at 18% 38%, rgba(32, 53, 38, .34), transparent 64%),
-    radial-gradient(ellipse at 83% 76%, rgba(16, 27, 19, .72), transparent 65%);
+    radial-gradient(ellipse at 18% 38%, rgba(41, 53, 26, .20), transparent 64%),
+    radial-gradient(ellipse at 83% 76%, rgba(21, 28, 14, .43), transparent 65%);
 }
 .mainstreet-home .service-strip {
-  background-image: radial-gradient(ellipse at 48% 0%, rgba(32, 53, 38, .28), transparent 80%);
+  background-image: radial-gradient(ellipse at 48% 0%, rgba(41, 53, 26, .16), transparent 80%);
 }
 @media print, (forced-colors: active) {
   .mainstreet-home .hero, .mainstreet-home .service-strip { background-image: none; }
