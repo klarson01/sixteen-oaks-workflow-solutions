@@ -2690,3 +2690,22 @@ body:has(.intelligence-page){--ink:#070806;--ink-light:#10130f;--paper:#f0e9dc;-
 
 /* Corporate logo only: shift legacy copper artwork toward brass without changing its geometry or neutral lettering. */
 .brand-art img { filter: hue-rotate(12deg) saturate(.85); }
+
+/* Preview: understated hunter-green atmosphere inspired by the printed business card.
+   Keep the existing Midnight Brass tokens, product pages and seasonal imagery intact. */
+:root {
+  --brand-hunter: #101b13;
+  --brand-forest: #203526;
+}
+.mainstreet-home .hero {
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(ellipse at 18% 38%, rgba(32, 53, 38, .34), transparent 64%),
+    radial-gradient(ellipse at 83% 76%, rgba(16, 27, 19, .72), transparent 65%);
+}
+.mainstreet-home .service-strip {
+  background-image: radial-gradient(ellipse at 48% 0%, rgba(32, 53, 38, .28), transparent 80%);
+}
+@media print, (forced-colors: active) {
+  .mainstreet-home .hero, .mainstreet-home .service-strip { background-image: none; }
+}
