@@ -21,10 +21,10 @@ Sixteen Oaks is the parent cross-industry business; Aethralion is specialized fo
 
 ## Approved design
 
-- Kevin selected the Main Street homepage layout on September 14, 2026 as the direction going forward: teal/copper, arched oak hero, four-service strip, Main Street photo/cream panel, and countryside closing banner. Preserve it unless he requests a change.
+- Kevin selected the Main Street homepage layout on September 14, 2026 as the direction going forward: arched oak hero, four-service strip, Main Street photo/cream panel, and countryside closing banner. Preserve it unless he requests a change.
 - Homepage copy and photos are managed through the existing admin Homepage tab. Preserve saved content and use defaults only for workspaces that do not yet have homepage settings.
 
-- Preserve the approved deep teal #061e24 and copper #D1793B brand, supplied logo proportions, page layout, and restrained motion unless a requested change calls for a revision.
+- Midnight Brass is the approved corporate palette (December 4, 2026), superseding teal/copper. Preserve supplied logo proportions, page layout and restrained motion. Corporate tokens: primary #070806, secondary #10130f, panels #1d2320, brass #b78a43, light gold #e8c384, text #f0e9dc, muted #9c8a6e. Metallic gradient stops: #7d5a25, #e8c384, #b78a43, #f3dcae, #9a6f30, #dcb774. Use shared CSS tokens; legacy copper token names are compatibility aliases, not permission to restore copper. Check contrast for text on both dark and light surfaces. Preserve intentional seasonal overrides and independent product identities. Do not change the corporate palette without explicit owner approval. Review desktop/mobile and public routes before publishing.
 - Keep working system and footer reduced-motion controls, native keyboard access, responsive navigation, and complete HTML for no-JavaScript visitors.
 - Use existing page components and shared styles. Keep the four public page routes stable.
 - Preserve confirmed copy and contact details. Do not invent testimonials, client outcomes, metrics, or completed projects.
