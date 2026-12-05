@@ -8,6 +8,7 @@ await build({
   entryPoints: [
     "src/admin/invitation.ts",
     "src/content/homepage.ts",
+    "src/content/portfolio-drafts.ts",
     "src/content/faq.ts",
     "src/app/lib/images.ts",
     "src/content/search.ts",
@@ -53,6 +54,18 @@ const { validateContent } =
   await import("../.build/tests/src/content/validation.js");
 const { render } = await import("../.build/tests/src/entry-server.js");
 const seed = JSON.parse(await readFile("src/content/seed.json", "utf8"));
+const { prepareWebsiteDrafts } = await import("../.build/tests/src/content/portfolio-drafts.js");
+const prepared = prepareWebsiteDrafts(seed);
+assert.equal(prepared.length, 2);
+assert.ok(prepared.every(p => p.status === "draft" && !p.cover.src));
+const withDrafts = validateContent({...seed, projects: [...seed.projects, ...prepared]});
+assert.equal(prepareWebsiteDrafts(withDrafts).length, 0);
+for (const draft of prepared) {
+  assert.ok(!render("/work/", withDrafts).html.includes(draft.title));
+  assert.equal(render("/work/" + draft.slug + "/", withDrafts).notFound, true);
+  assert.throws(() => validateContent({...seed, projects: [...seed.projects, {...draft,status:"published"}]}));
+}
+assert.deepEqual(prepareWebsiteDrafts({...seed,projects:[...seed.projects,{...prepared[0],title:"Existing copy"}]}).map(p=>p.slug), ["heidi-larson-real-estate"]);
 const key = randomBytes(32).toString("base64");
 const env = {
   SIXTEEN_OAKS_SECRET_KEY: key,

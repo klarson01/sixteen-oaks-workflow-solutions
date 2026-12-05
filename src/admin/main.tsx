@@ -1,3 +1,4 @@
+import { prepareWebsiteDrafts, raysStory } from "../content/portfolio-drafts";
 import { homepageFor, homepageFieldGroups, type HomepageContent } from "../content/homepage";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -720,6 +721,16 @@ function Admin() {
                         + Add project
                       </button>
                     </div>
+                    <section className="panel">
+                      <h2>Prepared case study drafts</h2>
+                      <p>Start with the Larson Home Team and Heidi Larson website stories. Review the copy, upload approved screenshots and confirm details before publishing. Existing projects will not be overwritten.</p>
+                      <button type="button" disabled={!prepareWebsiteDrafts(content).length} onClick={() => {
+                        const drafts = prepareWebsiteDrafts(content);
+                        if (!drafts.length) return;
+                        edit({...content, projects: [...content.projects, ...drafts]});
+                        setSelected(drafts[0].id);
+                      }}>+ Add prepared website drafts</button>
+                    </section>
                     <label className="featured-select">
                       Homepage featured project
                       <select
@@ -765,6 +776,7 @@ function Admin() {
                       {project ? (
                         <section className="panel project-editor">
                           <h2>{project.title}</h2>
+                          {project.slug === "rays-mobile-repair" && <div className="panel"><p>Optional: expand the existing Ray’s story with its service request and portal workflow. This replaces the story fields only; review before saving. Saving a published project updates the public page.</p><button type="button" onClick={() => { if (confirm("Replace the story fields with the expanded Ray’s case study? Review before saving.")) patchProject(raysStory); }}>Use expanded story</button></div>}
                           <Field
                             label="Project name"
                             value={project.title}

@@ -26,7 +26,7 @@ export function render(
   const project = publishedProjects(content).find(
     (p) => projectUrl(p) === path,
   );
-  if (path.startsWith("/work/") && path !== "/work/" && !project)
+  if (path.startsWith("/work/") && path !== "/work/" && !(path in routes) && !project)
     path = "/404/";
   const metadata = project
     ? {

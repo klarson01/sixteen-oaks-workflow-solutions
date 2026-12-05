@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { showcases } from "../../content/showcases";
 import Contact from "../components/Contact";
 import { useSite } from "../../content/context";
 import { publishedProjects, projectUrl } from "../../content/model";
@@ -31,7 +32,7 @@ export default function Work() {
       </section>
       <section className="light-section section">
         <div className="container">
-          <div className="project-grid">
+          <p className="eyebrow">Website and customer projects</p><h2>Real work, built for real needs.</h2><div className="project-grid">
             {projects.map((p) => (
               <article
                 className="project-card"
@@ -73,6 +74,7 @@ export default function Work() {
           )}
         </div>
       </section>
+      <section className="products-section section" aria-labelledby="software-showcase-heading"><div className="container"><div className="products-section-heading"><div><p className="eyebrow">Our own software</p><h2 id="software-showcase-heading">Product engineering in action.</h2></div><p>Explore the business problems behind our products, what we have built, and what is still in development.</p></div><div className="products-grid">{showcases.map(item => <article className="product-card" key={item.slug}><div className="product-card-top"><span className={`product-status product-status--${item.status === "Available" ? "available" : "development"}`}>{item.status}</span></div><p className="product-category">{item.category}</p><h3>{item.name}</h3><p className="product-description">{item.summary}</p><div className="product-card-actions"><a className="product-action" href={`/work/showcase/${item.slug}/`}>Explore the case study →</a></div></article>)}</div><a className="text-link" href="/products/">Explore all products →</a></div></section>
       <Contact />
     </>
   );

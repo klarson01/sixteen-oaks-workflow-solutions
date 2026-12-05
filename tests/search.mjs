@@ -70,6 +70,17 @@ for (const industryPath of ["/industries/", "/industries/automotive-fleet/", "/i
   assert.ok(searchPaths(content).includes(industryPath));
   assert.ok(industry.html.includes('href="/business-assessment/"'));
 }
+for (const showcasePath of ["/work/showcase/ironwood/","/work/showcase/real-estate-intelligence/","/work/showcase/business-acquisition-intelligence/","/work/showcase/canopy-forge/","/work/showcase/aethralion/"]) {
+  const study = render(showcasePath, content);
+  assert.equal(study.notFound, false);
+  assert.equal(study.canonicalUrl, SITE_ORIGIN + showcasePath);
+  assert.ok(searchPaths(content).includes(showcasePath));
+  assert.ok(study.html.includes('href="/business-assessment/"'));
+  assert.ok(render("/work/",content).html.includes('href="' + showcasePath + '"'));
+}
+assert.ok(render("/work/showcase/canopy-forge/",content).html.includes("In development"));
+assert.ok(render("/work/showcase/aethralion/",content).html.includes("In development"));
+assert.equal(render("/work/showcase/missing/",content).notFound,true);
 const servicesPage = render("/services/", content);
 const servicesHtml = renderDocument(template, servicesPage);
 const servicesSchemaText = servicesHtml.match(/<script type="application\/ld\+json" data-site-schema="">([\s\S]*?)<\/script>/)[1];
