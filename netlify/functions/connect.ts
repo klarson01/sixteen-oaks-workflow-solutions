@@ -80,7 +80,7 @@ summary::-webkit-details-marker{display:none}
 summary:after{content:"+";margin-left:auto;font-size:23px;font-weight:400}
 details[open] summary:after{content:"−"}
 label{display:block;font-size:14px;margin:13px 0}
-input,textarea{font:16px system-ui;color:var(--paper);display:block;width:100%;margin-top:5px;padding:11px;border-radius:6px;background:#070806;border:1px solid #81765c}
+input:not([hidden]),textarea{font:16px system-ui;color:var(--paper);display:block;width:100%;margin-top:5px;padding:11px;border-radius:6px;background:#070806;border:1px solid #81765c}
 textarea{resize:vertical}
 button:disabled{cursor:default;background:#c0bbad}
 footer{display:flex;justify-content:space-around;gap:6px;margin-top:5px;font-size:14px}
@@ -103,7 +103,7 @@ address a{display:inline-block;padding:4px}
 <form method="post" action="/api/inquiries"><fieldset ${live ? "" : "disabled"} style="margin:0;border:0;padding:0;min-width:0">
 <input type="hidden" name="formToken" value="${escapeHtml(token)}">
 <input type="hidden" name="service" value="Consultation request (NFC card)">
-<input hidden name="website" autocomplete="off" tabindex="-1">
+<input type="hidden" name="website" autocomplete="off" tabindex="-1">
 <label>Your name<input name="name" autocomplete="name" maxlength="120" required></label>
 <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
 <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
